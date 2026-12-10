@@ -1,0 +1,64 @@
+# Runs on every pull request. The ruleset for main (.github/rulesets/main.json)
+# requires both jobs to pass before a pull request can be merged, so keep the
+# job names "Tests" and "Docker build" in sync with it.
+
+name: CI
+
+on:
+  pull_request:
+
+# Nothing here needs to write to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: |
+          for f in server.js $(find public/js -name '*.js'); do
+            node --check "$f"
+          done
+      - name: Tests
+        run: npm test
+
+  # Builds the image once (amd64 only, it is not pushed) and checks that the
+  # container starts and answers, so a broken Dockerfile shows up before merge.
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          tags: matchday:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Container starts and answers
+        run: |
+          docker run -d --name matchday -p 8080:8080 matchday:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8080/healthz && exit 0
+            sleep 1
+          done
+          docker logs matchday
+          exit 1

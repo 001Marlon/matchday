@@ -1,0 +1,17 @@
+services:
+  matchday:
+    # Built and published by .github/workflows/deploy.yml on every merge to main.
+    # To build from this folder instead, replace the line with `build: .`
+    image: ghcr.io/001marlon/matchday:latest
+    container_name: matchday
+    restart: unless-stopped
+    ports:
+      - "8200:8080"
+    environment:
+      TZ: Europe/Berlin
+      # Team password for the login page. Set it in .env next to this file
+      # (MATCHDAY_PASSWORD=...). Empty = no login.
+      MATCHDAY_PASSWORD: ${MATCHDAY_PASSWORD:-}
+    volumes:
+      # Must belong to UID 1000, the container runs as user `node`.
+      - ./data:/data

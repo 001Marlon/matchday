@@ -1,0 +1,15 @@
+{
+  "name": "matchday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lineup planner for a recreational table football team",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

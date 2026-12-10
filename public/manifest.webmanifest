@@ -1,0 +1,15 @@
+{
+  "name": "Matchday",
+  "short_name": "Matchday",
+  "description": "Aufstellungen für dein Kicker-Team",
+  "start_url": "/#/matchday",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171A19",
+  "theme_color": "#171A19",
+  "lang": "de",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

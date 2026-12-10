@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171A19">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Matchday">
+  <title>Matchday · Anmelden</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login">
+    <div class="login-brand">
+      <svg class="login-mark" width="40" height="34" viewBox="0 0 16 14" aria-hidden="true">
+        <rect x="1" y="1" width="2" height="12" rx="1" class="rod-on"/>
+        <rect x="5" y="1" width="2" height="12" rx="1" class="rod-on"/>
+        <rect x="9" y="1" width="2" height="12" rx="1" class="rod-off"/>
+        <rect x="13" y="1" width="2" height="12" rx="1" class="rod-off"/>
+      </svg>
+      <h1>Matchday</h1>
+      <p>Gib das Team-Passwort ein. Dieses Gerät bleibt danach angemeldet.</p>
+    </div>
+    <form class="login-form" id="login-form" novalidate>
+      <input type="text" name="username" value="team" autocomplete="username" hidden>
+      <label class="field">
+        <span class="field-label">Passwort</span>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password" required autofocus enterkeyhint="go">
+      </label>
+      <p class="login-error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn--primary btn--lg" id="login-submit">Anmelden</button>
+    </form>
+  </main>
+</body>
+</html>
